@@ -6,7 +6,7 @@ import flatten from 'lodash/flatten.js';
 import { parse } from 'yaml';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import themer, {
   allBuiltInColorSetIdentifiers,
   allBuiltInTemplateIdentifiers,
@@ -75,7 +75,7 @@ const resolvedColorSets: (BuiltInColorSet | ColorSet)[] = await Promise.all(
       const absolutePath = resolve(value);
       console.log(`loading color set ${value} (path: ${absolutePath})...`);
       try {
-        return (await import(absolutePath)).default;
+        return (await import(pathToFileURL(absolutePath).href)).default;
       } catch {
         console.log(
           `color set ${absolutePath} does not appear to be a themer color set JavaScript file...`,
@@ -142,7 +142,7 @@ const resolvedTemplates: (BuiltInTemplate | Template)[] = await Promise.all(
       const absolutePath = resolve(value);
       console.log(`loading template ${value} (path: ${absolutePath})...`);
       try {
-        return (await import(absolutePath)).default;
+        return (await import(pathToFileURL(absolutePath).href)).default;
       } catch {
         console.log(
           `template ${absolutePath} does not appear to be a themer template file...`,
