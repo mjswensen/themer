@@ -19,8 +19,9 @@
   "license": "MIT",
   "bin": "dist/bin.js",
   "scripts": {
-    "prepublishOnly": "cp ../README.md ./ && cp ../LICENSE.md ./ && npm run build && npm run test",
+    "prepublishOnly": "cp ../README.md ./ && cp ../LICENSE.md ./ && npm run test",
     "build": "tsc",
+    "pretest": "npm run build",
     "test": "ava"
   },
   "bugs": "https://github.com/mjswensen/themer/issues",
@@ -70,5 +71,10 @@
     "lodash": "^4.17.21",
     "tumult": "^3.0.14",
     "yaml": "^2.2.1"
+  },
+  "ava": {
+    "files": [
+      "dist/**/*.spec.js"
+    ]
   }
 }
