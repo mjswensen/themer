@@ -2,11 +2,28 @@ import { describe, it, expect } from 'vitest';
 import {
 	colorSetToState,
 	customColorSetName as name,
+	parseUserState,
 	stateToColorSetIdentifier,
 	stateToInputValues,
 	stateToThemerInputColorSet,
-	stateToUiColors
+	stateToUiColors,
+	stringifyState
 } from './transform';
+
+describe('color set permalinks', () => {
+	it('round-trips custom colors, variant selection and shade calculation flags', () => {
+		const state = {
+			colors: {
+				dark: { shade0: '#123456', accent0: '#abcdef' },
+				light: { shade0: '#fedcba' }
+			},
+			activeColorSet: 'light' as const,
+			calculateIntermediaryShades: { dark: true, light: false }
+		};
+
+		expect(parseUserState(stringifyState(state))).toEqual(state);
+	});
+});
 
 describe('state to color set', () => {
 	it('returns null on empty input state', () => {
