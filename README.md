@@ -133,7 +133,7 @@ In place of a themer color set, you can also provide `themer` with any base16 sc
 themer --color-set path/to/base16-scheme.yml ...
 ```
 
-Refer to the [base16 repository](https://github.com/chriskempson/base16#scheme-repositories) for a list of base16 schemes.
+Refer to the [base16 schemes source repository](https://github.com/chriskempson/base16-schemes-source#scheme-repositories) for a list of base16 schemes.
 
 ## API documentation
 
@@ -389,9 +389,9 @@ See [`themer`'s Web UI](https://themer.dev) for wallpaper previews.
 
 ## Prior art
 
-`themer` is inspired by [chriskempson/base16](http://chriskempson.com/projects/base16/) and similar projects.
+`themer` is inspired by [chriskempson/base16](https://github.com/chriskempson/base16) and similar projects.
 
-Conceptually, `themer` is very similar to [base16](http://chriskempson.com/projects/base16/), but:
+Conceptually, `themer` is very similar to [base16](https://github.com/chriskempson/base16), but:
 
 1. It is lighter, and simpler to use.
 2. It is more easily extensible with your own color sets and templates.
