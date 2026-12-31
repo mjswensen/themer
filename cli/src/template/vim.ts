@@ -238,16 +238,36 @@ const template: Template = {
       `,
     };
   },
-  renderInstructions: ([path], colorSet) => source`
-    Copy or symlink \`${path}\` to \`~/.vim/colors/\`.
+  renderInstructions: ([path], colorSet) => {
+    const background = 'dark' in colorSet.variants ? 'dark' : 'light';
+    return source`
+      **Vim**
 
-    Then set the colorscheme in \`.vimrc\`:
+      Copy or symlink \`${path}\` to \`~/.vim/colors/\`.
 
-    \`\`\`
-    " The background option must be set before running this command.
-    colorscheme ${colorSet.title.upperCamel}
-    \`\`\`
-  `,
+      Then set the colorscheme in \`.vimrc\`:
+
+      \`\`\`vim
+      set background=${background}
+      colorscheme ${colorSet.title.upperCamel}
+      \`\`\`
+
+      **Neovim**
+
+      Copy or symlink \`${path}\` to the \`colors/\` subdirectory of your Neovim configuration directory (usually \`~/.config/nvim/colors/\` on Linux and macOS). Create the directory if needed. To find your configuration directory, run \`:echo stdpath('config')\` in Neovim.
+
+      In \`init.lua\`:
+
+      \`\`\`lua
+      vim.opt.background = "${background}"
+      vim.cmd("colorscheme ${colorSet.title.upperCamel}")
+      \`\`\`
+
+      If you use \`init.vim\` instead, use the Vim commands above.
+
+      Set the background before loading the colorscheme, choosing a variant included in your color set.
+    `;
+  },
 };
 
 export default template;
