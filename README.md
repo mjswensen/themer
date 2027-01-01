@@ -332,6 +332,7 @@ export default template;
 - [`alacritty`](https://github.com/mjswensen/themer/tree/main/cli/src/template/alacritty.ts)
 - [`cmd`](https://github.com/mjswensen/themer/tree/main/cli/src/template/cmd.ts)
 - [`conemu`](https://github.com/mjswensen/themer/tree/main/cli/src/template/conemu.ts)
+- [`ghostty`](https://github.com/mjswensen/themer/tree/main/cli/src/template/ghostty.ts)
 - [`hyper`](https://github.com/mjswensen/themer/tree/main/cli/src/template/hyper.ts)
 - [`iterm`](https://github.com/mjswensen/themer/tree/main/cli/src/template/iterm.ts)
 - [`kitty`](https://github.com/mjswensen/themer/tree/main/cli/src/template/kitty.ts)
