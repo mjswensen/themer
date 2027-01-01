@@ -8,6 +8,7 @@ import conemu from './conemu.js';
 import css from './css.js';
 import emacs from './emacs.js';
 import firefoxAddon from './firefox-addon.js';
+import ghostty from './ghostty.js';
 import hyper from './hyper.js';
 import type { Template } from './index.js';
 import iterm from './iterm.js';
@@ -52,6 +53,7 @@ const BUILT_IN_TEMPLATE_IDENTIFIERS = [
   'css',
   'emacs',
   'firefox-addon',
+  'ghostty',
   'hyper',
   'iterm',
   'kde-plasma-colors',
@@ -114,6 +116,8 @@ export function resolveTemplate(
       return emacs;
     case 'firefox-addon':
       return firefoxAddon;
+    case 'ghostty':
+      return ghostty;
     case 'hyper':
       return hyper;
     case 'iterm':

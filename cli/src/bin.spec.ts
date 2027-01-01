@@ -65,6 +65,21 @@ test(
 );
 
 test(
+  'ghostty CLI',
+  macro,
+  ['finger-paint', 'dracula'],
+  ['ghostty'],
+  [],
+  [
+    join('Finger Paint', 'Ghostty', 'themer-finger-paint-dark'),
+    join('Finger Paint', 'Ghostty', 'themer-finger-paint-light'),
+    join('Dracula', 'Ghostty', 'themer-dracula-dark'),
+    join('Finger Paint', 'README.md'),
+    join('Dracula', 'README.md'),
+  ],
+);
+
+test(
   'multiple color sets',
   macro,
   ['default', 'green-as-a-whistle'],
